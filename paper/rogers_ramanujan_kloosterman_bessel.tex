@@ -1,0 +1,565 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\numberwithin{equation}{section}
+\predisplaypenalty=0
+\widowpenalty=500
+\clubpenalty=500
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\inv}[1]{\overline{#1}}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+
+\title[Kloosterman--Bessel expansions for a Rogers--Ramanujan unit]{Exact Kloosterman--Bessel expansions for a Rogers--Ramanujan modular unit and its reciprocal}
+
+\author{Sumit Kumar Jha}
+\address{Independent Researcher, Greater Noida, Uttar Pradesh, India}
+\email{sumitkumarjha75@gmail.com}
+
+\subjclass[2020]{Primary 11F20; Secondary 11F30, 11L05, 11B83}
+\keywords{Rogers--Ramanujan continued fraction, Rademacher series, generalized eta-product, Kloosterman sum, modified Bessel function, integer sequence}
+
+\begin{document}
+
+\begin{abstract}
+Let $R(q)$ be the Rogers--Ramanujan continued fraction. We give exact convergent formulas for the integer coefficients $C(n)$ of $R(q)^5/R(q^5)$ (OEIS A285630) and $D(n)$ of its reciprocal. Each formula is a series in which the $m$-th term is a classical Kloosterman sum times a modified Bessel function, multiplied by a weight that depends only on $n$ and $m$ modulo~$5$. The two sequences differ only in these weights. When $5\mid n$ the weights coincide, which explains term by term the identity $D(5n)=C(5n)$ of Baruah and Sarma. The proof views both products as functions on the modular curve $X(5)$ with four simple poles, computes the four principal parts, and applies Zuckerman's exact coefficient theorem. We also give integer recurrences, an explicit bound for the tail of each series, and asymptotic formulas. As an application, the explicit bound gives a short, self-contained proof of the known periodic sign patterns of $C(n)$ and $D(n)$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The two sequences}
+Throughout, $q$ is a complex number with $|q|<1$, and
+\[
+(a;q)_\infty=\prod_{j\ge0}(1-aq^j).
+\]
+The \emph{Rogers--Ramanujan continued fraction} is
+\begin{equation}\label{eq:R}
+R(q)=\cfrac{q^{1/5}}{1+\cfrac{q}{1+\cfrac{q^2}{1+\cdots}}}=q^{1/5}\,\frac{(q;q^5)_\infty(q^4;q^5)_\infty}{(q^2;q^5)_\infty(q^3;q^5)_\infty}.
+\end{equation}
+We write $q=e^{2\pi i\tau}$ with $\tau$ in the upper half-plane $\mathbb H=\{\tau:\operatorname{Im}\tau>0\}$, and $q^{1/5}=e^{2\pi i\tau/5}$; we also write $R(\tau)$ for $R(e^{2\pi i\tau})$. The fractional powers cancel in
+\begin{equation}\label{eq:FG}
+F=\frac{R(q)^5}{R(q^5)}=\sum_{n\ge0}C(n)q^n,\qquad G=\frac1F=\frac{R(q^5)}{R(q)^5}=\sum_{n\ge0}D(n)q^n .
+\end{equation}
+Both are power series with integer coefficients:
+
+\begin{center}
+\begin{tabular}{c|rrrrrrrrrrr}
+$n$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\\midrule
+$C(n)$ & 1 & $-5$ & 15 & $-30$ & 40 & $-25$ & $-35$ & 140 & $-250$ & 285 & $-150$\\
+$D(n)$ & 1 & 5 & 10 & 5 & $-15$ & $-25$ & 10 & 60 & 25 & $-110$ & $-150$
+\end{tabular}
+\end{center}
+
+The sequence $C(n)$ is A285630 in the OEIS~\cite{OEIS}. Baruah and Sarma~\cite{BS} proved that, apart from $C(0)=1$,
+\[
+C(5n),\ C(5n+1),\ C(5n+3)<0,\qquad C(5n+2),\ C(5n+4)>0 .
+\]
+They also proved $D(5n)=C(5n)$ for all $n$, together with $D(5n)<0$ for $n\ge1$, $D(5n+2),D(5n+3)>0$ and $D(5n+4)<0$. The remaining inequality $D(5n+1)>0$ was proved by He and Zhang~\cite{HZ}. Those proofs use dissections, product identities and asymptotic analysis. Our aim is different: we give \emph{exact} analytic formulas for $C(n)$ and $D(n)$.
+
+\subsection{Statement of results}
+Let $\varphi=(1+\sqrt5)/2$ be the golden ratio and put $\e(x)=e^{2\pi ix}$. For $n\ge1$ define the four numbers
+\begin{equation}\label{eq:weights}
+\begin{aligned}
+A_n&=-2\varphi\cos\frac{2\pi(3n+1)}{5}, & B_n&=\frac2\varphi\cos\frac{2\pi(n+2)}{5},\\
+A_n^*&=\frac2\varphi\cos\frac{2\pi(n+3)}{5}, & B_n^*&=-2\varphi\cos\frac{2\pi(2n+1)}{5},
+\end{aligned}
+\end{equation}
+and, for an integer $m$ not divisible by $5$, the \emph{weights}
+\begin{equation}\label{eq:beta}
+\beta_n(m)=\begin{cases}A_n,&m\equiv\pm1\pmod5,\\B_n,&m\equiv\pm2\pmod5,\end{cases}\qquad
+\beta^*_n(m)=\begin{cases}A^*_n,&m\equiv\pm1\pmod5,\\B^*_n,&m\equiv\pm2\pmod5.\end{cases}
+\end{equation}
+All four numbers have absolute value at most $2\varphi$. For integers $a,b$ and $m\ge1$, the classical \emph{Kloosterman sum} is
+\[
+S(a,b;m)=\sum_{\substack{x\bmod m\\ \gcd(x,m)=1}}\e\!\left(\frac{ax+b\inv x}{m}\right),
+\]
+where $\inv x$ denotes an inverse of $x$ modulo $m$; in particular $S(a,b;1)=1$. For $m>1$ coprime to $5$ we write $\inv{25}$ for an inverse of $25$ modulo $m$ (for $m=1$ it plays no role). Finally, $I_1$ is the modified Bessel function of the first kind of order one,
+\begin{equation}\label{eq:I1}
+I_1(x)=\sum_{j\ge0}\frac{(x/2)^{2j+1}}{j!\,(j+1)!}.
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+For every $n\ge1$,
+\begin{align}
+C(n)&=\frac{2\pi}{5\sqrt n}\sum_{\substack{m\ge1\\5\nmid m}}\frac{\beta_n(m)}{m}\,S\bigl(-n\,\inv{25},1;m\bigr)\,I_1\!\left(\frac{4\pi\sqrt n}{5m}\right),\label{eq:Cexact}\\
+D(n)&=\frac{2\pi}{5\sqrt n}\sum_{\substack{m\ge1\\5\nmid m}}\frac{\beta^*_n(m)}{m}\,S\bigl(-n\,\inv{25},1;m\bigr)\,I_1\!\left(\frac{4\pi\sqrt n}{5m}\right).\label{eq:Dexact}
+\end{align}
+Both series converge absolutely.
+\end{theorem}
+
+So the two expansions share the same Kloosterman--Bessel terms and differ only in the weights. When $5\mid n$, all four numbers in~\eqref{eq:weights} equal $-1$, so the two series coincide term by term.
+
+\begin{corollary}[Baruah--Sarma]\label{cor:equal}
+$D(5n)=C(5n)$ for every $n\ge0$.
+\end{corollary}
+
+The term $m=1$ dominates. Its weights take only three values:
+\begin{equation}\label{eq:Avalues}
+A_n=\begin{cases}-1,& n\equiv0,1,\\ \varphi^2,& n\equiv2,4,\\ -2\varphi,& n\equiv3,\end{cases}
+\qquad
+A_n^*=\begin{cases}-1,& n\equiv0,4,\\ \varphi^{-2},& n\equiv1,3,\\ 2\varphi^{-1},& n\equiv2\end{cases}\pmod 5.
+\end{equation}
+
+\begin{corollary}\label{cor:asymp}
+As $n\to\infty$,
+\begin{equation}\label{eq:asymp}
+C(n)=\frac{A_n}{\sqrt{10}}\,n^{-3/4}e^{4\pi\sqrt n/5}\Bigl(1-\frac{15}{32\pi\sqrt n}-\frac{375}{2048\pi^2n}+O\bigl(n^{-3/2}\bigr)\Bigr)+O\bigl(e^{2\pi\sqrt n/5}\bigr),
+\end{equation}
+and the same holds for $D(n)$ with $A_n$ replaced by $A_n^*$.
+\end{corollary}
+
+Because the tail bound behind Corollary~\ref{cor:asymp} is fully explicit, a short computation recovers the known sign patterns for all $n$.
+
+\begin{theorem}\label{thm:signs}
+For every $n\ge1$, $C(n)\ne0$, $D(n)\ne0$, and
+\[
+\sgn C(n)=\sgn A_n,\qquad \sgn D(n)=\sgn A^*_n .
+\]
+That is, by residue of $n$ modulo $5$, the signs of $C(n)$ are $(-,-,+,-,+)$ and those of $D(n)$ are $(-,+,+,+,-)$.
+\end{theorem}
+
+Theorem~\ref{thm:signs} is not new: it combines the results of Baruah--Sarma~\cite{BS} and He--Zhang~\cite{HZ}. We include it because it follows from the exact formulas with very little extra work.
+
+\subsection{Related work}
+Rademacher's refinement of the circle method of Hardy and Ramanujan replaces an asymptotic formula for the partition function by an exact convergent series of Kloosterman-type sums and Bessel functions~\cite[Chs.~9,~14]{Rademacher}. Zuckerman~\cite{Zuckerman} extended such exact formulas to modular forms of non-positive weight on subgroups of finite index in $\SL_2(\Z)$. So the existence of a formula like Theorem~\ref{thm:main} is classical. What is new here is that it is made completely explicit for this pair of products, and that the Kloosterman sums attached to the four poles collapse to the single classical family $S(-n\,\inv{25},1;m)$.
+
+Richmond and Szekeres~\cite{RS} studied the coefficients of continued-fraction products such as these, and Chern~\cite{Chern2021} gave asymptotic expansions, with error terms, for a family of products that contains $F$ and $G$. Rademacher-type series for eta-quotients were developed by Sussman~\cite{Sussman}, Chern~\cite{Chern2019}, Barquero-Sanchez et al.~\cite{BSDSV} and Acres--Broadhurst~\cite{AB}, and Baruah and Das~\cite{BD} studied matching coefficients of products and their reciprocals.
+
+\subsection{Outline}
+Section~\ref{sec:rec} gives integer recurrences. Section~\ref{sec:group} identifies the group $H$ under which $F$ and $G$ are invariant and locates their poles. Section~\ref{sec:pp} computes the principal parts. Sections~\ref{sec:zuck}--\ref{sec:reduce} apply Zuckerman's theorem and reduce the resulting sums to classical Kloosterman sums, proving~\eqref{eq:Cexact}. Section~\ref{sec:recip} treats the reciprocal. Section~\ref{sec:effective} gives the tail bound, the asymptotics and the sign theorem. Section~\ref{sec:numerics} records a numerical check. Appendix~\ref{app:code} describes the verification scripts.
+
+\section{Integer recurrences}\label{sec:rec}
+
+By~\eqref{eq:R}, $F$ and $G$ are products of integer powers of the factors $(1-q^r)$:
+\[
+F=\prod_{r\ge1}(1-q^r)^{e_r},\qquad G=\prod_{r\ge1}(1-q^r)^{-e_r},
+\]
+where, writing $\mathbf 1_P$ for $1$ if the condition $P$ holds and $0$ otherwise,
+\[
+e_r=5\bigl(\mathbf 1_{r\equiv\pm1\,(5)}-\mathbf 1_{r\equiv\pm2\,(5)}\bigr)+\mathbf 1_{r\equiv10,15\,(25)}-\mathbf 1_{r\equiv5,20\,(25)} .
+\]
+In particular $C(n)$ and $D(n)$ are integers. Put $s(k)=\sum_{r\mid k}r\,e_r$.
+
+\begin{proposition}\label{prop:rec}
+With $C(0)=D(0)=1$, for every $n\ge1$,
+\begin{equation}\label{eq:recC}
+n\,C(n)=-\sum_{k=1}^ns(k)\,C(n-k),\qquad n\,D(n)=\sum_{k=1}^ns(k)\,D(n-k).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Taking the logarithmic derivative of the products gives $qF'(q)/F(q)=-\sum_{k\ge1}s(k)q^k$ and $qG'(q)/G(q)=\sum_{k\ge1}s(k)q^k$. Compare coefficients.
+\end{proof}
+
+These recurrences give exact integer values against which the analytic formulas can be checked.
+
+\section{The invariance group and the poles}\label{sec:group}
+
+\subsection{Background}
+The group $\SL_2(\Z)$ acts on $\mathbb H$ by $\gamma\tau=(a\tau+b)/(c\tau+d)$ for $\gamma=\mat abcd$, and $-I$ acts trivially. We use the standard matrices $T=\mat1101$ and $S=\mat0{-1}10$, and the principal congruence subgroup $\Gamma(5)=\{\gamma\in\SL_2(\Z):\gamma\equiv I\pmod5\}$. For a subgroup $\Gamma$ of finite index, a \emph{modular function} is a meromorphic $\Gamma$-invariant function on $\mathbb H$ with at worst poles at the \emph{cusps}, the points of $\mathbb Q\cup\{\infty\}$ up to the action of $\Gamma$. Adding the cusps to $\Gamma\backslash\mathbb H$ gives a compact Riemann surface $X(\Gamma)$. If $\sigma\in\SL_2(\Z)$ maps $\infty$ to a cusp, the \emph{width} of that cusp is the least $w\ge1$ with $\pm\sigma T^w\sigma^{-1}\in\Gamma$, and the local variable there is $e^{2\pi iz/w}$, where $\tau=\sigma z$. A modular function with no zeros or poles in $\mathbb H$ is called a \emph{modular unit}.
+
+The \emph{generalized Dedekind eta functions}~\cite{Robins} are, for integers $0<g<\delta$,
+\[
+\eta_{\delta,g}(\tau)=q^{\frac\delta2P_2(g/\delta)}\prod_{\substack{r>0\\ r\equiv\pm g\,(\delta)}}(1-q^r),\qquad P_2(x)=\{x\}^2-\{x\}+\tfrac16,
+\]
+where $\{x\}$ is the fractional part. By~\eqref{eq:R},
+\begin{equation}\label{eq:Feta}
+R(\tau)=\frac{\eta_{5,1}(\tau)}{\eta_{5,2}(\tau)},\qquad R(5\tau)=\frac{\eta_{25,5}(\tau)}{\eta_{25,10}(\tau)},\qquad
+F(\tau)=\frac{\eta_{5,1}(\tau)^5\,\eta_{25,10}(\tau)}{\eta_{5,2}(\tau)^5\,\eta_{25,5}(\tau)}.
+\end{equation}
+
+\subsection{The group \texorpdfstring{$H$}{H}}
+
+\begin{proposition}\label{prop:H}
+Let $H$ be the group of $\mat abcd\in\SL_2(\Z)$ with
+\begin{equation}\label{eq:H}
+c\equiv0\pmod{25},\qquad a\equiv d\equiv\varepsilon\pmod5\quad\text{for some }\varepsilon\in\{1,-1\}.
+\end{equation}
+Then $F$ and $G$ are modular units for $H$. With $J=\mat5001$, one has $JHJ^{-1}=\{\pm\gamma:\gamma\in\Gamma(5)\}$, so $X(H)$ is isomorphic to $X(\Gamma(5))$ and has genus zero.
+\end{proposition}
+
+\begin{proof}
+For $\gamma=\mat abcd\in H$, we have $J\gamma J^{-1}=\mat a{5b}{c/5}d\equiv\varepsilon I\pmod5$; conversely, conjugating an element of $\pm\Gamma(5)$ by $J^{-1}$ gives a matrix satisfying~\eqref{eq:H}. Duke~\cite{Duke} shows that $R$ is invariant under $\Gamma(5)$ and satisfies
+\begin{equation}\label{eq:duke}
+R(\tau+1)=\zeta_5R(\tau),\qquad R(-1/\tau)=\frac{1-\varphi R(\tau)}{\varphi+R(\tau)},\qquad\zeta_5=e^{2\pi i/5}.
+\end{equation}
+Since $\gamma\equiv\varepsilon T^b\pmod5$, this gives $R(\gamma\tau)^5=R(\tau)^5$. Also $5\gamma\tau=(J\gamma J^{-1})(5\tau)$, so $R(5\gamma\tau)=R(5\tau)$. Hence $F$ and $G$ are $H$-invariant, and they have no zeros or poles in $\mathbb H$ by their product expansions. Finally, $R$ is a Hauptmodul for $\Gamma(5)$~\cite{Duke}, so $X(\Gamma(5))$ has genus zero.
+\end{proof}
+
+\subsection{Zeros and poles}
+For a cusp $a/c$ in lowest terms, Robins' formula~\cite{Robins} (see also~\cite{CCG}) gives the order of $\eta_{\delta,g}$ there, divided by the width of the cusp, as $\frac{\epsilon^2}{2\delta}P_2\bigl(\frac{ag}{\epsilon}\bigr)$ with $\epsilon=\gcd(\delta,c)$.
+
+\begin{proposition}\label{prop:poles}
+On $X(H)$, the function $F$ has exactly four simple poles and four simple zeros, all at cusps:
+\begin{equation}\label{eq:polar}
+\text{poles at }\ \mathcal P=\Bigl\{\tfrac25,\tfrac35,\tfrac3{10},\tfrac7{10}\Bigr\},\qquad
+\text{zeros at }\ \mathcal P^*=\Bigl\{\tfrac15,\tfrac45,\tfrac1{10},\tfrac9{10}\Bigr\}.
+\end{equation}
+These eight cusps are pairwise inequivalent under $H$ and each has width one. Consequently $G=1/F$ has its simple poles exactly at $\mathcal P^*$.
+\end{proposition}
+
+\begin{proof}
+Substituting the exponents of~\eqref{eq:Feta} into Robins' formula shows that the normalized order of $F$ at $a/c$ vanishes unless $\gcd(c,25)=5$. In that case it equals $-1$ if $a\equiv\pm2\pmod5$ and $+1$ if $a\equiv\pm1\pmod5$. Under conjugation by $J$ the eight cusps listed become cusps of $\pm\Gamma(5)$ that are distinguished modulo~$5$, so they are inequivalent under $H$. For a matrix $\sigma=\mat pqrs$ with $5\mid r$, a direct computation gives $\sigma T\sigma^{-1}=\mat{1-pr}{p^2}{-r^2}{1+pr}\in H$, so each of these cusps has width one, and the normalized orders are the actual orders.
+\end{proof}
+
+\begin{remark}
+$F$ is also invariant under the smaller group $\pm\Gamma_1(25)$. There the same cusps have width five and the zeros and poles have order five. All computations below use $H$ and width one.
+\end{remark}
+
+\section{The four principal parts}\label{sec:pp}
+
+We use the matrices
+\begin{equation}\label{eq:gammas}
+\gamma_{2/5}=\mat2153,\quad\gamma_{3/5}=\mat3152,\quad\gamma_{3/10}=\mat32{10}7,\quad\gamma_{7/10}=\mat72{10}3,
+\end{equation}
+where $\gamma_p$ maps $\infty$ to the cusp $p$. Write $Q=e^{2\pi iz}$.
+
+\begin{lemma}\label{lem:Rgamma}
+For $z\in\mathbb H$,
+\[
+R(\gamma_{2/5}z)=-\frac{\zeta_5^2}{R(z)},\quad R(\gamma_{3/5}z)=-\frac{\zeta_5^3}{R(z)},\quad R(\gamma_{3/10}z)=-\frac{\zeta_5}{R(z)},\quad R(\gamma_{7/10}z)=-\frac{\zeta_5^4}{R(z)}.
+\]
+\end{lemma}
+
+\begin{proof}
+One checks that $\gamma_{2/5}=ST^{-2}STST^{-1}S$, and applying~\eqref{eq:duke} step by step gives the first formula. Modulo~$5$ we have $\gamma_{3/5}\equiv-T\gamma_{2/5}$, $\gamma_{3/10}\equiv-T^4\gamma_{2/5}$ and $\gamma_{7/10}\equiv T^2\gamma_{2/5}$. Since $R$ is $\Gamma(5)$-invariant and $R(Tz)=\zeta_5R(z)$, the other three formulas follow.
+\end{proof}
+
+Since $R(z)=Q^{1/5}(1+O(Q))$, Lemma~\ref{lem:Rgamma} gives $R(\gamma_pz)^5=-Q^{-1}+O(1)$ for every $p\in\mathcal P$. It remains to find the limit of the denominator $R(5\gamma_pz)$. Cusp values such as $R(0)$ below are limits from inside $\mathbb H$. From~\eqref{eq:duke} and $R(i\infty)=0$ we get $R(0)=\varphi^{-1}$.
+
+\begin{lemma}\label{lem:limits}
+As $\operatorname{Im}z\to\infty$,
+\begin{equation}\label{eq:limits}
+R(5\gamma_{2/5}z)\to\frac{\zeta_5^2}{\varphi},\qquad R(5\gamma_{3/5}z)\to\frac{\zeta_5^3}{\varphi},\qquad R(5\gamma_{3/10}z)\to-\varphi\zeta_5^4,\qquad R(5\gamma_{7/10}z)\to-\varphi\zeta_5,
+\end{equation}
+each with an error $O(Q)$.
+\end{lemma}
+
+\begin{proof}
+We have $5\gamma_{2/5}z=2-1/(5z+3)$ and $5\gamma_{3/5}z=3-1/(5z+2)$. Since $R(5z+j)=O(Q)$, the transformation laws~\eqref{eq:duke} give the limits $\zeta_5^2R(0)$ and $\zeta_5^3R(0)$, with error $O(Q)$. For the other two cusps, $5\gamma_{3/10}z=\mat3121(5z+3)$ and $5\gamma_{7/10}z=\mat7321(5z+1)$, with $\mat3121=T^2ST^2ST$ and $\mat7321=T^4ST^2ST$. Applying the corresponding compositions of~\eqref{eq:duke} to $R(5z+j)=O(Q)$ gives the limits $R(3/2)=-\varphi\zeta_5^4$ and $R(7/2)=-\varphi\zeta_5$.
+\end{proof}
+
+\begin{proposition}\label{prop:alphaF}
+For each $p\in\mathcal P$, $F(\gamma_pz)=\alpha^F_pQ^{-1}+O(1)$, where
+\begin{equation}\label{eq:alphaF}
+\alpha^F_{2/5}=-\varphi\zeta_5^3,\qquad\alpha^F_{3/5}=-\varphi\zeta_5^2,\qquad\alpha^F_{3/10}=\varphi^{-1}\zeta_5,\qquad\alpha^F_{7/10}=\varphi^{-1}\zeta_5^4 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Divide $R(\gamma_pz)^5=-Q^{-1}+O(1)$ by the limits in Lemma~\ref{lem:limits}.
+\end{proof}
+
+\section{Zuckerman's coefficient formula}\label{sec:zuck}
+
+For $c\ge1$ and $h$ coprime to $c$, let $h'$ satisfy $hh'\equiv-1\pmod c$ and choose a matrix $\gamma_{h,c}=\mat hbc{-h'}\in\SL_2(\Z)$. Zuckerman's theorem~\cite{Zuckerman} (see~\cite[Thm.~3.5]{BCMO} for a modern statement of the normalization) applies to $F$ on $H$. In our situation every pole is simple, in the width-one local variable, and lies at a cusp $h/c$ with principal part $\alpha_{h/c}Q^{-1}$ in the coordinate given by $\gamma_{h,c}$. The theorem then says that, for $n\ge1$,
+\begin{equation}\label{eq:zuck}
+C(n)=\frac{2\pi}{\sqrt n}\sum_{c\ge1}\frac1c\,I_1\!\left(\frac{4\pi\sqrt n}{c}\right)\sum_{\substack{0\le h<c,\ \gcd(h,c)=1\\ h/c\ \text{equivalent to a pole}}}\alpha_{h/c}\,\e\!\left(\frac{-nh-h'}{c}\right),
+\end{equation}
+where $\alpha_{h/c}$ is the principal-part coefficient of the pole equivalent to $h/c$, computed with the matrix $\gamma_{h,c}$. Since $X(H)$ has genus zero, there are no cusp forms of weight two on $H$, and so nothing obstructs this reconstruction. The coefficients $\alpha_{h/c}$ are not affected by the choice of $\gamma_{h,c}$ within its double coset, because each pole is simple and $T\in H$.
+
+\section{Double cosets and restricted Kloosterman sums}\label{sec:cosets}
+
+For $r\in\{1,2,3,4\}$ and $c$ divisible by $5$, define the restricted Kloosterman sum
+\begin{equation}\label{eq:Kr}
+K_r(n;c)=\sum_{\substack{d\bmod c,\ \gcd(d,c)=1\\ d\equiv r\ (\mathrm{mod}\ 5)}}\e\!\left(\frac{nd-\inv d}{c}\right).
+\end{equation}
+
+\begin{lemma}\label{lem:cosets}
+Let $\gamma_p=\mat pqrs$ be one of the matrices~\eqref{eq:gammas}. The cusps $h/c$ in~\eqref{eq:zuck} equivalent to $p$ correspond one-to-one to the pairs $(c,\ d\bmod c)$ with $c>0$, $\gcd(c,d)=1$ and
+\begin{equation}\label{eq:cdcong}
+c\equiv-\varepsilon r\pmod{25},\qquad d\equiv\varepsilon p\pmod5\qquad\text{for some }\varepsilon\in\{\pm1\},
+\end{equation}
+via $h\equiv-d\pmod c$; for such a pair the phase in~\eqref{eq:zuck} is $\e\bigl((nd-\inv d)/c\bigr)$. Explicitly, the admissible classes are:
+\begin{center}
+\begin{tabular}{c|cc|cc}
+cusp $p$ & \multicolumn{2}{c|}{$(c\bmod25,\ d\bmod5)$} \\\midrule
+$2/5$ & $(5,3)$ & $(20,2)$\\
+$3/5$ & $(5,2)$ & $(20,3)$\\
+$3/10$ & $(10,2)$ & $(15,3)$\\
+$7/10$ & $(10,3)$ & $(15,2)$
+\end{tabular}
+\end{center}
+\end{lemma}
+
+\begin{proof}
+The cusps $h/c$ equivalent to $p$ are the images $g\infty$ with $g\in\gamma_pH$, that is, $g=\gamma_p\mat abcd$ with $\gamma_p\mat abcd\in H$. Every $g\in H$ satisfies $g_{21}\equiv0\pmod{25}$ and $g_{11}\equiv g_{22}\equiv\varepsilon\pmod5$, and computing the lower row of $\gamma_p^{-1}g$ gives~\eqref{eq:cdcong}. Conversely, given $(c,d)$ satisfying~\eqref{eq:cdcong}, choose $a\equiv\varepsilon s\pmod5$ with $ad\equiv1\pmod c$; this is possible because $ps\equiv1\pmod5$. Put $b=(ad-1)/c$. Then $\gamma_p\mat abcd\in H$. A right translation changes $d$ by a multiple of $c$, and two representatives with the same lower row differ by a left translation $T^k\in H$. So each admissible pair $(c,d\bmod c)$ occurs exactly once. The matrix $-\mat abcd^{-1}=\mat{-d}bc{-a}$ is of the form $\gamma_{h,c}$ with $h\equiv-d$ and $h'\equiv a\equiv\inv d\pmod c$. So the phase is $\e((-nh-h')/c)=\e((nd-\inv d)/c)$.
+\end{proof}
+
+Combining Lemma~\ref{lem:cosets} with~\eqref{eq:alphaF} and~\eqref{eq:zuck}, and noting that every admissible $c$ is $\equiv5,10,15,20\pmod{25}$, we obtain the following.
+
+\begin{proposition}\label{prop:fourcusp}
+For $n\ge1$, $C(n)=\dfrac{2\pi}{\sqrt n}\displaystyle\sum_{c}\frac{W_n(c)}{c}\,I_1\!\left(\frac{4\pi\sqrt n}{c}\right)$, the sum running over $c>0$ with $\gcd(c,25)=5$, where
+\begin{equation}\label{eq:W}
+W_n(c)=\begin{cases}
+-\varphi\bigl(\zeta_5^3K_3(n;c)+\zeta_5^2K_2(n;c)\bigr),& c\equiv5\pmod{25},\\
+-\varphi\bigl(\zeta_5^3K_2(n;c)+\zeta_5^2K_3(n;c)\bigr),& c\equiv20\pmod{25},\\
+\varphi^{-1}\bigl(\zeta_5K_2(n;c)+\zeta_5^4K_3(n;c)\bigr),& c\equiv10\pmod{25},\\
+\varphi^{-1}\bigl(\zeta_5K_3(n;c)+\zeta_5^4K_2(n;c)\bigr),& c\equiv15\pmod{25}.
+\end{cases}
+\end{equation}
+\end{proposition}
+
+\section{Reduction to classical Kloosterman sums}\label{sec:reduce}
+
+Every admissible modulus has the form $c=5m$ with $5\nmid m$.
+
+\begin{lemma}\label{lem:reduce}
+Let $5\nmid m$, let $\inv m$ be an inverse of $m$ modulo $5$, and let $r\in\{1,2,3,4\}$ with inverse $r^{-1}$ modulo $5$. Then
+\begin{equation}\label{eq:reduce}
+K_r(n;5m)=\zeta_5^{\,\inv m\,(nr-r^{-1})}\,S\bigl(-n\,\inv{25},1;m\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $m=1$ the only admissible class is $d=r$, and~\eqref{eq:Kr} gives $\zeta_5^{nr-r^{-1}}$. Let $m>1$ and let $\inv5$ be an inverse of $5$ modulo $m$. Since $\inv m\cdot m+\inv5\cdot5\equiv1\pmod{5m}$, the Chinese remainder theorem gives $\e(y/5m)=\e(\inv my/5)\,\e(\inv5y/m)$ for every integer $y$. In~\eqref{eq:Kr}, the condition $d\equiv r\pmod5$ fixes the residue of $d$ modulo $5$, while $x\equiv d\pmod m$ runs over all units modulo $m$. Hence
+\[
+K_r(n;5m)=\zeta_5^{\,\inv m(nr-r^{-1})}\sum_{x\in(\Z/m\Z)^\times}\e\!\left(\frac{\inv5(nx-\inv x)}{m}\right).
+\]
+Substitute $x=-\inv5t$. Then $\inv x\equiv-5\,\inv t$, and the exponent becomes $(-n\,\inv5^{\,2}t+\inv t)/m$. Since $\inv5^{\,2}\equiv\inv{25}\pmod m$, the sum is $S(-n\,\inv{25},1;m)$.
+\end{proof}
+
+\begin{proof}[Proof of~\eqref{eq:Cexact}]
+Insert~\eqref{eq:reduce} into~\eqref{eq:W} with $c=5m$. If $m\equiv1\pmod5$ (so $c\equiv5$), then $\inv m=1$ and
+\[
+W_n(5m)=-\varphi\bigl(\zeta_5^{3n+1}+\zeta_5^{2n-1}\bigr)S=-\varphi\bigl(\zeta_5^{3n+1}+\zeta_5^{-(3n+1)}\bigr)S=A_nS,
+\]
+where $S=S(-n\,\inv{25},1;m)$ and we used $2n-1\equiv-(3n+1)\pmod5$. The case $m\equiv4$ gives the same value, and the cases $m\equiv2,3$ give $\varphi^{-1}(\zeta_5^{n+2}+\zeta_5^{-(n+2)})S=B_nS$. Thus $W_n(5m)=\beta_n(m)S(-n\,\inv{25},1;m)$, and Proposition~\ref{prop:fourcusp} becomes~\eqref{eq:Cexact}.
+
+For absolute convergence, the Weil bound gives $|S(-n\,\inv{25},1;m)|\le\tau(m)\sqrt m$, where $\tau(m)$ is the number of divisors of $m$~\cite[Cor.~11.12]{IK}. Comparing~\eqref{eq:I1} with the series for $e^x$ gives
+\begin{equation}\label{eq:I1upper}
+I_1(x)\le\frac x2\,e^x\qquad(x\ge0).
+\end{equation}
+Together with $|\beta_n(m)|\le2\varphi$, these show that the $m$-th term of~\eqref{eq:Cexact} has absolute value at most
+\begin{equation}\label{eq:termbound}
+\frac{8\pi^2\varphi}{25}\,\frac{\tau(m)}{m^{3/2}}\,e^{4\pi\sqrt n/(5m)},
+\end{equation}
+and $\sum_m\tau(m)m^{-3/2}=\zeta(3/2)^2$ converges.
+\end{proof}
+
+\section{The reciprocal}\label{sec:recip}
+
+By Proposition~\ref{prop:poles}, the poles of $G=1/F$ are the cusps in $\mathcal P^*$. We use the matrices
+\begin{equation}\label{eq:deltas}
+\delta_{1/5}=\mat1051,\qquad\delta_{4/5}=\mat4354,\qquad\delta_{1/10}=\mat10{10}1,\qquad\delta_{9/10}=\mat98{10}9 .
+\end{equation}
+The first and third lie in $\Gamma(5)$, and the second and fourth are congruent to $-T^2$ modulo~$5$. Hence
+\[
+R(\delta_{1/5}z)=R(\delta_{1/10}z)=R(z),\qquad R(\delta_{4/5}z)=R(\delta_{9/10}z)=\zeta_5^2R(z),
+\]
+and in all four cases $R(\delta_pz)^5=R(z)^5=Q\,(1+O(Q))$. For the denominators, $5\delta_{1/5}z=TS(5z+1)$, $5\delta_{4/5}z=T^4S(5z+4)$, $5\delta_{1/10}z=\mat1021(5z)$ and $5\delta_{9/10}z=\mat9421(5z+4)$, with $\mat1021=-ST^{-2}S$ and $\mat9421=T^4\mat1021$. Applying~\eqref{eq:duke} to $R(5z+j)=O(Q)$ gives, as $\operatorname{Im}z\to\infty$,
+\begin{equation}\label{eq:limitsG}
+R(5\delta_{1/5}z)\to\frac{\zeta_5}{\varphi},\qquad R(5\delta_{4/5}z)\to\frac{\zeta_5^4}{\varphi},\qquad R(5\delta_{1/10}z)\to-\varphi\zeta_5^3,\qquad R(5\delta_{9/10}z)\to-\varphi\zeta_5^2,
+\end{equation}
+each with an error $O(Q)$. Therefore $G(\delta_pz)=\alpha^G_pQ^{-1}+O(1)$, where $\alpha^G_p$ is the limit in~\eqref{eq:limitsG}:
+\begin{equation}\label{eq:alphaG}
+\alpha^G_{1/5}=\varphi^{-1}\zeta_5,\qquad\alpha^G_{4/5}=\varphi^{-1}\zeta_5^4,\qquad\alpha^G_{1/10}=-\varphi\zeta_5^3,\qquad\alpha^G_{9/10}=-\varphi\zeta_5^2 .
+\end{equation}
+The argument of Lemma~\ref{lem:cosets}, applied to the matrices~\eqref{eq:deltas}, gives the admissible classes
+\begin{center}
+\begin{tabular}{c|cc}
+cusp $p$ & \multicolumn{2}{c}{$(c\bmod25,\ d\bmod5)$}\\\midrule
+$1/5$ & $(5,4)$ & $(20,1)$\\
+$4/5$ & $(5,1)$ & $(20,4)$\\
+$1/10$ & $(10,4)$ & $(15,1)$\\
+$9/10$ & $(10,1)$ & $(15,4)$
+\end{tabular}
+\end{center}
+and therefore, in place of~\eqref{eq:W},
+\begin{equation}\label{eq:Wstar}
+W^*_n(c)=\begin{cases}
+\varphi^{-1}\bigl(\zeta_5K_4(n;c)+\zeta_5^4K_1(n;c)\bigr),& c\equiv5\pmod{25},\\
+\varphi^{-1}\bigl(\zeta_5K_1(n;c)+\zeta_5^4K_4(n;c)\bigr),& c\equiv20\pmod{25},\\
+-\varphi\bigl(\zeta_5^3K_4(n;c)+\zeta_5^2K_1(n;c)\bigr),& c\equiv10\pmod{25},\\
+-\varphi\bigl(\zeta_5^3K_1(n;c)+\zeta_5^2K_4(n;c)\bigr),& c\equiv15\pmod{25}.
+\end{cases}
+\end{equation}
+
+\begin{proof}[Proof of~\eqref{eq:Dexact}]
+By Lemma~\ref{lem:reduce}, now with $r\in\{1,4\}$: if $m\equiv\pm1\pmod5$, the two phases in~\eqref{eq:Wstar} combine to $\varphi^{-1}(\zeta_5^{n+3}+\zeta_5^{-(n+3)})=A^*_n$; if $m\equiv\pm2\pmod5$ they combine to $-\varphi(\zeta_5^{2n+1}+\zeta_5^{-(2n+1)})=B^*_n$. Thus $W^*_n(5m)=\beta^*_n(m)S(-n\,\inv{25},1;m)$, which gives~\eqref{eq:Dexact}. Since $|\beta^*_n(m)|\le2\varphi$, the bound~\eqref{eq:termbound} again gives absolute convergence.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:equal}]
+If $5\mid n$, then by~\eqref{eq:weights} $A_n=B_n=A^*_n=B^*_n=-1$, so $\beta_n(m)=\beta^*_n(m)$ for every $m$, and the two series in Theorem~\ref{thm:main} agree term by term. For $n=0$, $C(0)=D(0)=1$.
+\end{proof}
+
+\begin{remark}
+The identity also follows algebraically. With $v=R(q^5)$, Ramanujan's modular equation (see~\cite[Sect.~3]{BS} and~\cite{OEIS}) gives $F=N(v)/E(v)$, where $N(v)=v^4-3v^3+4v^2-2v+1$ and $E(v)=v^4+2v^3+4v^2+3v+1$. Since $N(v)E(v)(v^2+v-1)=v^{10}+11v^5-1$,
+\[
+F-G=\frac{N^2-E^2}{NE}=\frac{10v-5v^2+35v^3-55v^4-55v^6-35v^7-5v^8-10v^9}{v^{10}+11v^5-1}.
+\]
+Now $v=q\,h(q^5)$ for a power series $h$ with $h(0)=1$, so $v^k$ contains only powers $q^j$ with $j\equiv k\pmod5$. The numerator has no power of $v$ divisible by $5$, and the denominator is a series in $q^5$. Hence $F-G$ has no terms $q^{5n}$.
+\end{remark}
+
+\section{Explicit tail bound, asymptotics and signs}\label{sec:effective}
+
+Let $E_M(n)$ denote the sum of the terms with $m>M$ in~\eqref{eq:Cexact}, or in~\eqref{eq:Dexact}.
+
+\begin{proposition}\label{prop:tail}
+For all integers $M\ge1$ and $n\ge1$, in both expansions,
+\begin{equation}\label{eq:tail}
+|E_M(n)|\le\frac{8\pi^2\varphi}{25}\exp\!\left(\frac{4\pi\sqrt n}{5(M+1)}\right)\Bigl(\zeta(3/2)^2-\sum_{m=1}^M\frac{\tau(m)}{m^{3/2}}\Bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $m\ge M+1$ the exponential in~\eqref{eq:termbound} is at most $\exp(4\pi\sqrt n/(5(M+1)))$. Summing~\eqref{eq:termbound} over $m>M$ and using $\sum_{m\ge1}\tau(m)m^{-3/2}=\zeta(3/2)^2$ gives~\eqref{eq:tail}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:asymp}]
+The $m=1$ term of~\eqref{eq:Cexact} is $\frac{2\pi A_n}{5\sqrt n}I_1\bigl(\frac{4\pi\sqrt n}5\bigr)$, and by Proposition~\ref{prop:tail} with $M=1$ the rest is $O(e^{2\pi\sqrt n/5})$. The classical expansion~\cite[\S10.40]{DLMF}
+\[
+I_1(x)=\frac{e^x}{\sqrt{2\pi x}}\Bigl(1-\frac3{8x}-\frac{15}{128x^2}+O(x^{-3})\Bigr)
+\]
+with $x=4\pi\sqrt n/5$ gives~\eqref{eq:asymp}, because
+\[
+\sqrt{2\pi x}=2\pi\sqrt{2/5}\,n^{1/4},\qquad \frac3{8x}=\frac{15}{32\pi\sqrt n},\qquad \frac{15}{128x^2}=\frac{375}{2048\pi^2n}.
+\] The same argument applies to $D(n)$. The values~\eqref{eq:Avalues} follow from $\cos(2\pi/5)=1/(2\varphi)$ and $\cos(4\pi/5)=-\varphi/2$.
+\end{proof}
+
+The second term is also explicit. Since $S(-n,1;2)=(-1)^{n+1}$, Proposition~\ref{prop:tail} with $M=2$ gives
+\begin{equation}\label{eq:twoterm}
+C(n)=\frac{2\pi A_n}{5\sqrt n}I_1\Bigl(\frac{4\pi\sqrt n}5\Bigr)+\frac{\pi B_n}{5\sqrt n}(-1)^{n+1}I_1\Bigl(\frac{2\pi\sqrt n}5\Bigr)+O\bigl(e^{4\pi\sqrt n/15}\bigr),
+\end{equation}
+and similarly for $D(n)$ with $A_n^*,B_n^*$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:signs}]
+Let $w=|A_n|$ for $C(n)$, or $w=|A_n^*|$ for $D(n)$. By~\eqref{eq:Avalues}, $w\ge\varphi^{-2}$. We use the lower bound
+\begin{equation}\label{eq:I1lower}
+I_1(x)>\frac{2e^x}{9\pi\sqrt x}\qquad(x\ge1),
+\end{equation}
+which follows from $I_1(x)=\frac x\pi\int_{-1}^1e^{xt}\sqrt{1-t^2}\,dt$~\cite[\S10.32]{DLMF} by keeping only $t\in[1-1/x,1]$, where $1-t^2\ge1-t$. With $x=4\pi\sqrt n/5\ge1$ and $\sqrt x=2\sqrt{\pi/5}\,n^{1/4}$, the $m=1$ term has absolute value
+\[
+\frac{2\pi w}{5\sqrt n}I_1(x)>\frac{2w}{45\sqrt{\pi/5}}\,n^{-3/4}e^{4\pi\sqrt n/5}>\frac1{50}\,n^{-3/4}e^{4\pi\sqrt n/5},
+\]
+using $w\ge\varphi^{-2}>0.3819$ and $\sqrt{\pi/5}<0.7928$. By Proposition~\ref{prop:tail} with $M=1$, and using $\pi^2<9.87$, $\varphi<1.6181$ and $\zeta(3/2)<2.62$, the remaining terms have absolute value less than $30\,e^{2\pi\sqrt n/5}$. So the first term decides the sign as soon as
+\begin{equation}\label{eq:dominance}
+e^{2\pi\sqrt n/5}>1500\,n^{3/4}.
+\end{equation}
+The logarithm of the left side minus that of the right side is increasing for $n\ge2$. At $n=81$ the left side is $e^{18\pi/5}>e^{11}>2.718^{11}>59{,}000$, and the right side is $1500\cdot27=40{,}500$. So~\eqref{eq:dominance} holds for every $n\ge81$, and for those $n$ the signs of $C(n)$ and $D(n)$ are those of $A_n$ and $A_n^*$. For $1\le n\le80$ the statement is checked exactly with the recurrences~\eqref{eq:recC} (Appendix~\ref{app:code}).
+\end{proof}
+
+\section{A numerical check}\label{sec:numerics}
+
+As a check on the normalizations, truncating~\eqref{eq:Cexact} and~\eqref{eq:Dexact} at $m\le2000$ gives the following values; the exact integers come from Proposition~\ref{prop:rec}.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & $C(n)$ & sum over $m\le2000$ & $D(n)$ & sum over $m\le2000$\\\midrule
+1 & $-5$ & $-4.9978005948$ & 5 & $4.9956514789$\\
+2 & 15 & $14.9996488265$ & 10 & $9.9997609704$\\
+5 & $-25$ & $-24.9997558430$ & $-25$ & $-24.9997558430$\\
+10 & $-150$ & $-150.0000749258$ & $-150$ & $-150.0000749258$\\
+20 & $-2450$ & $-2450.0000638157$ & $-2450$ & $-2450.0000638157$\\\bottomrule
+\end{tabular}
+\end{center}
+
+The values at multiples of~$5$ agree exactly, as Corollary~\ref{cor:equal} predicts. The convergence is not monotone, because the Kloosterman sums oscillate. For every $1\le n\le100$ the truncated sums are within $0.01$ of the exact integers.
+
+\section{Concluding remarks}\label{sec:remarks}
+
+The two expansions share one Kloosterman--Bessel kernel because both products live on the same genus-zero curve $X(H)$. Each has exactly four simple poles there, so exactly four principal parts enter the reconstruction. The cusp Kloosterman sums are restricted by congruences modulo~$5$, and the Chinese remainder theorem collapses them to the classical sums $S(-n\,\inv{25},1;m)$. Passing from $F$ to its reciprocal changes only the periodic weights; when $5\mid n$ even that change disappears. More generally, quotients of generalized eta functions coming from modular equations for Rogers--Ramanujan-type continued fractions are a natural class in which to ask when the cusp Kloosterman sums reduce to classical ones.
+
+\appendix
+\section{Verification scripts}\label{app:code}
+
+The repository
+\begin{center}\url{https://github.com/ramanujamath/rogers-ramanujan-kloosterman-besse}\end{center}
+contains Python scripts (needing \texttt{numpy} and \texttt{scipy}) that check every computational statement in the paper; \texttt{python3 run\_all.py} runs them all in under a minute.
+\begin{itemize}[leftmargin=*]
+\item \texttt{check\_coefficients.py}: the recurrences~\eqref{eq:recC} against direct product expansion and OEIS A285630; $D(5n)=C(5n)$; the sign patterns up to $n=5000$; the polynomial identities of Section~\ref{sec:recip}; and $F=N(v)/E(v)$ as a power series.
+\item \texttt{check\_transformations.py}: Duke's laws~\eqref{eq:duke}; invariance under $H$; $JHJ^{-1}=\pm\Gamma(5)$; Lemmas~\ref{lem:Rgamma} and~\ref{lem:limits}; the principal parts~\eqref{eq:alphaF} and~\eqref{eq:alphaG}; the location and order of the zeros and poles; all matrix identities used.
+\item \texttt{check\_kloosterman.py}: both double-coset tables (in both directions), Lemma~\ref{lem:reduce}, and the identities $W_n(5m)=\beta_n(m)S$ and $W^*_n(5m)=\beta^*_n(m)S$.
+\item \texttt{check\_rademacher.py}: the truncated series against $C(n)$, $D(n)$ for $n\le100$ (reproducing the table of Section~\ref{sec:numerics}); Proposition~\ref{prop:tail} for $M=1,2$ and $n\le3000$, in $80$-digit arithmetic; the asymptotics~\eqref{eq:asymp}.
+\item \texttt{check\_constants.py}: the constants in the proof of Theorem~\ref{thm:signs} and the exact finite range $n\le80$.
+\end{itemize}
+
+\section*{Acknowledgments and declarations}
+The author received no external funding and declares no competing interests. No external data set was used; the coefficients can be computed from Proposition~\ref{prop:rec}, and the verification code is available at the repository above.
+
+\emph{Use of AI tools.} OpenAI's ChatGPT was used in the preparation and revision of the manuscript, including mathematical exposition, \LaTeX{} editing, proof exploration and computational checking. In particular, it suggested applying Zuckerman's coefficient theorem directly instead of a Niebur--Poincaré reconstruction, and an algebraic derivation of $C(5n)=D(5n)$. A referee report dated 11 October 2026 proposed the genus-zero group, identified prior work on matching coefficients, and corrected the truncation estimate. Anthropic's Claude was used to revise the exposition, to audit the arguments and constants, and to write the verification scripts. All such assistance was checked against the cited sources and by exact arithmetic where possible; it does not constitute independent certification. The author is responsible for the mathematical claims, computations, citations and final text.
+
+\section*{Sequences}
+Concerned with sequence A285630.
+
+\begin{thebibliography}{99}
+
+\bibitem{AB}
+K. Acres and D. Broadhurst, \emph{Eta quotients and Rademacher sums}, in: Elliptic Integrals, Elliptic Functions and Modular Forms in Quantum Field Theory, Springer, 2019, pp.~1--27.
+
+\bibitem{BD}
+N.~D. Baruah and H. Das, \emph{Matching coefficients in the series expansions of certain $q$-products and their reciprocals}, Ramanujan J. \textbf{59} (2022), 511--548.
+
+\bibitem{BS}
+N.~D. Baruah and A. Sarma, \emph{Sign patterns and congruences of certain infinite products involving the Rogers--Ramanujan continued fraction}, Ramanujan J. \textbf{67} (2025), Paper No.~7.
+
+\bibitem{BSDSV}
+A. Barquero-Sanchez, J.~P. De Rasis, N. Sirolli, and J.~C. Villegas-Morales, \emph{On the efficient computation of Fourier coefficients of eta-quotients}, J. Number Theory \textbf{290} (2027), 92--119; arXiv:2504.01384.
+
+\bibitem{BCCHKSS}
+B.~C. Berndt, H.~H. Chan, S.-S. Huang, S.-Y. Kang, J. Sohn, and S.~H. Son, \emph{The Rogers--Ramanujan continued fraction}, J. Comput. Appl. Math. \textbf{105} (1999), 9--24.
+
+\bibitem{BCMO}
+K. Bringmann, W. Craig, J. Males, and K. Ono, \emph{Distributions on partitions arising from Hilbert schemes and hook lengths}, Forum Math. Sigma \textbf{10} (2022), e49.
+
+\bibitem{CCG}
+D. Chen, R. Chen, and F. Garvan, \emph{Congruences modulo powers of 5 for the rank parity function}, Hardy--Ramanujan J. \textbf{43} (2020), 24--45.
+
+\bibitem{Chern2019}
+S. Chern, \emph{Asymptotics for the Fourier coefficients of eta-quotients}, J. Number Theory \textbf{199} (2019), 168--191.
+
+\bibitem{Chern2021}
+S. Chern, \emph{Asymptotics for the Taylor coefficients of certain infinite products}, Ramanujan J. \textbf{55} (2021), 987--1014.
+
+\bibitem{DLMF}
+F.~W.~J. Olver, D.~W. Lozier, R.~F. Boisvert, and C.~W. Clark, eds., \emph{NIST Handbook of Mathematical Functions}, Cambridge University Press, 2010; \url{https://dlmf.nist.gov}.
+
+\bibitem{Duke}
+W. Duke, \emph{Continued fractions and modular functions}, Bull. Amer. Math. Soc. (N.S.) \textbf{42} (2005), 137--162.
+
+\bibitem{HZ}
+B. He and X. Zhang, \emph{Proof of a conjecture of Baruah and Sarma on sign patterns of certain infinite products}, preprint, arXiv:2512.17195, 2025.
+
+\bibitem{IK}
+H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory}, American Mathematical Society Colloquium Publications, vol.~53, 2004.
+
+\bibitem{OEIS}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, sequence A285630, \url{https://oeis.org/A285630}.
+
+\bibitem{Rademacher}
+H. Rademacher, \emph{Topics in Analytic Number Theory}, Grundlehren Math. Wiss., vol.~169, Springer, 1973.
+
+\bibitem{RS}
+B. Richmond and G. Szekeres, \emph{The Taylor coefficients of certain infinite products}, Acta Sci. Math. (Szeged) \textbf{40} (1978), 347--369.
+
+\bibitem{Robins}
+S. Robins, \emph{Generalized Dedekind $\eta$-products}, in: The Rademacher Legacy to Mathematics, Contemp. Math. \textbf{166}, Amer. Math. Soc., 1994, pp.~119--128.
+
+\bibitem{Sussman}
+E. Sussman, \emph{Rademacher series for $\eta$-quotients}, preprint, arXiv:1710.03415.
+
+\bibitem{Zuckerman}
+H.~S. Zuckerman, \emph{On the coefficients of certain modular forms belonging to subgroups of the modular group}, Trans. Amer. Math. Soc. \textbf{45} (1939), 298--321.
+
+\end{thebibliography}
+
+\end{document}
