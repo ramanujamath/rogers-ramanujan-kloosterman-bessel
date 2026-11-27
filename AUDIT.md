@@ -73,8 +73,8 @@ exposition and completeness, plus one optional addition (item 3).
 - Barquero-Sanchez et al., J. Number Theory 290 (2027) 92–119: I could not
   confirm the volume and pages. The arXiv number 2504.01384 has been added.
 
-## 5. Note on the repository name
+## 5. Repository name
 
-The repository is `rogers-ramanujan-kloosterman-besse`, which is missing the
-final "l". GitHub redirects after a rename, but the URL in the manuscript's
-Appendix A must be updated if you rename it.
+The repository was renamed from `rogers-ramanujan-kloosterman-besse` to
+`rogers-ramanujan-kloosterman-bessel`, and the URLs in the manuscript were
+updated to match. GitHub redirects the old URL.
